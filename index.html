@@ -1,580 +1,1091 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Benyamin Gheiji — Medical Student & ML/DL Developer</title>
+<title>Benyamin Gheiji — Medical Student &amp; AI / Medical Imaging Researcher</title>
+<meta name="description" content="Benyamin Gheiji — medical student and AI researcher in medical imaging and radiology, with a focus on uncertainty quantification for reliable deep learning models.">
+<meta name="author" content="Benyamin Gheiji">
+<meta name="theme-color" content="#F7FBFB">
+<meta property="og:title" content="Benyamin Gheiji — Medical Student &amp; AI / Medical Imaging Researcher">
+<meta property="og:description" content="Deep learning for medical imaging and radiology, with a focus on uncertainty quantification — models that report how confident they are.">
+<meta property="og:type" content="profile">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper: #FFFFFF;
-    --paper-warm: #FFF1E0;
-    --paper-card: #FFFFFF;
-    --ink: #1F1E1A;
-    --muted: #6E6A5E;
-    --accent: #00C2A8;
-    --accent-deep: #00A693;
-    --accent-soft: #D6FBF3;
-    --warm: #FF6F3C;
-    --warm-soft: #FFE3D1;
-    --line: #EDEAE0;
-    --serif: 'Source Serif 4', Georgia, serif;
-    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-    --radius: 14px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:16px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s ease, color .15s ease;}
-  a:hover{border-bottom-color:var(--accent-deep);}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+/* ==============================================================
+   Benyamin Gheiji — portfolio
+   Type   : Crimson Pro (display) · Atkinson Hyperlegible (body)
+            · JetBrains Mono (labels)
+   Colour : medical teal + archival gold
+   ============================================================== */
+:root{
+  --font-display:'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-body:'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
 
-  .wrap{max-width:780px;margin:0 auto;padding:0 28px;}
+  --bg:#F7FBFB;
+  --bg-alt:#EDF6F5;
+  --card:#FFFFFF;
+  --fg:#0F2E2C;
+  --fg-muted:#4C6663;
+  --fg-faint:#6E8582;
+  --border:#DCEAE8;
+  --border-strong:#C3DCD9;
 
-  .bracket{font-family:var(--mono);color:var(--accent-deep);}
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:12.5px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--accent-deep);
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    margin-bottom:14px;
-    background:var(--accent-soft);
-    padding:5px 12px;
-    border-radius:999px;
-  }
-  .eyebrow::before{content:"[";}
-  .eyebrow::after{content:"]";}
+  --primary:#0891B2;
+  --primary-ink:#08697B;
+  --primary-soft:#E0F4F8;
+  --primary-glow:rgba(8,145,178,.20);
 
-  /* ---------- header / nav ---------- */
-  header{
-    border-bottom:1px solid var(--line);
-    padding:18px 0;
-    position:sticky;
-    top:0;
-    background:rgba(255,253,248,0.92);
-    backdrop-filter:saturate(140%) blur(8px);
-    z-index:10;
-  }
-  .nav-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
-  .nav-name{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--ink);}
-  nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
-  nav a{color:var(--muted);font-size:13px;font-family:var(--mono);border-bottom:none;}
-  nav a:hover{color:var(--accent-deep);}
+  --gold:#C2820B;
+  --gold-ink:#8F6006;
+  --gold-soft:#FBF1DA;
 
-  /* ---------- hero ---------- */
-  .hero{padding:60px 0 44px;text-align:center;}
-  .photo-frame{
-    width:148px;height:148px;
-    margin:0 auto 26px;
-    border-radius:50%;
-    border:3px dashed var(--accent);
-    background:var(--accent-soft);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
-    animation:rise .6s ease both;
-  }
-  .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;}
-  .photo-frame .placeholder-text{
-    font-family:var(--mono);
-    font-size:11.5px;
-    color:var(--accent-deep);
-    text-align:center;
-    line-height:1.5;
-    padding:0 16px;
-  }
-  .hero h1{
-    font-family:var(--serif);
-    font-weight:700;
-    font-size:40px;
-    line-height:1.15;
-    margin:0 0 10px;
-    animation:rise .6s .06s ease both;
-  }
-  .hero .role{
-    font-size:18px;
-    color:var(--muted);
-    margin:0 auto 28px;
-    max-width:520px;
-    animation:rise .6s .12s ease both;
-  }
-  .hero .role strong{color:var(--ink);font-weight:600;}
+  --ring:#0891B2;
+  --shadow-sm:0 1px 2px rgba(15,46,44,.05);
+  --shadow-md:0 6px 20px -8px rgba(15,46,44,.16), 0 2px 6px -2px rgba(15,46,44,.06);
+  --shadow-lg:0 24px 60px -24px rgba(15,46,44,.30), 0 8px 20px -12px rgba(15,46,44,.10);
 
-  @keyframes rise{
-    from{opacity:0;transform:translateY(10px);}
-    to{opacity:1;transform:translateY(0);}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .hero h1, .hero .role, .photo-frame{animation:none;}
-  }
+  --radius-sm:8px;
+  --radius:14px;
+  --radius-lg:22px;
 
-  .contact-row{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:10px;
-    font-family:var(--mono);
-    font-size:13px;
-  }
-  .contact-row a{
-    color:var(--ink);
-    border:1px solid var(--line);
-    background:var(--paper-card);
-    padding:7px 14px;
-    border-radius:999px;
-    border-bottom:1px solid var(--line);
-  }
-  .contact-row a:hover{color:var(--accent-deep);border-color:var(--accent);background:var(--accent-soft);}
+  --space-1:8px;  --space-2:16px; --space-3:24px;
+  --space-4:32px; --space-5:48px; --space-6:64px;
 
-  /* ---------- sections ---------- */
-  section{padding:46px 0;}
-  h2{
-    font-family:var(--serif);
-    font-weight:700;
-    font-size:24px;
-    margin:0 0 18px;
-  }
-  p{margin:0 0 14px;color:var(--ink);}
-  .lede{color:var(--muted);font-size:16px;max-width:640px;}
+  --measure:66ch;
+  --shell:1120px;
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
 
-  /* about */
-  .uq-callout{
-    display:flex;
-    align-items:flex-start;
-    gap:16px;
-    background:var(--paper-warm);
-    border-radius:var(--radius);
-    padding:18px 20px;
-    margin-top:18px;
-  }
-  .uq-callout svg{flex-shrink:0;width:120px;height:46px;margin-top:4px;}
-  .uq-callout p{margin:0;color:var(--ink);font-size:15px;}
+:root[data-theme="dark"]{
+  --bg:#06181C;
+  --bg-alt:#0A2329;
+  --card:#0E2A31;
+  --fg:#E8F5F2;
+  --fg-muted:#A6C0BC;
+  --fg-faint:#89A4A0;
+  --border:#1C4149;
+  --border-strong:#2A5B65;
 
-  /* publications */
-  .pub-group{margin-bottom:26px;}
-  .pub-group:last-child{margin-bottom:0;}
-  .pub-group h3{
-    font-family:var(--sans);
-    font-weight:600;
-    font-size:13.5px;
-    color:var(--accent-deep);
-    text-transform:uppercase;
-    letter-spacing:.05em;
-    margin:0 0 12px;
-  }
-  .pub{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:16px 18px;
-    margin-bottom:10px;
-    display:grid;
-    grid-template-columns:54px 1fr;
-    gap:14px;
-    transition:border-color .15s ease, transform .15s ease;
-  }
-  .pub:hover{border-color:var(--accent);transform:translateY(-1px);}
-  .pub .year{font-family:var(--mono);font-size:13px;color:var(--accent-deep);padding-top:2px;}
-  .pub .title{font-weight:600;line-height:1.45;}
-  .pub .meta{font-size:13.5px;color:var(--muted);margin-top:4px;}
-  .pub .venue{font-style:italic;}
+  --primary:#22D3EE;
+  --primary-ink:#67E8F9;
+  --primary-soft:#0C333C;
+  --primary-glow:rgba(34,211,238,.20);
 
-  /* honors — full text */
-  .award{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-left:4px solid var(--warm);
-    border-radius:var(--radius);
-    padding:16px 18px;
-    margin-bottom:10px;
-  }
-  .award .year{
-    font-family:var(--mono);
-    font-size:12px;
-    color:var(--warm);
-    text-transform:uppercase;
-    letter-spacing:.04em;
-    margin-bottom:6px;
-    display:block;
-  }
-  .award p{margin:0;font-size:15px;}
+  --gold:#F0B429;
+  --gold-ink:#FBBF24;
+  --gold-soft:#2B2411;
 
-  /* github repos */
-  .repo-card{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:18px 20px;
-    margin-bottom:10px;
-  }
-  .repo-card .repo-name{
-    font-family:var(--mono);
-    font-weight:600;
-    font-size:15px;
-    color:var(--accent-deep);
-  }
-  .repo-card .repo-name span{color:var(--muted);font-weight:400;}
-  .repo-card p{margin:8px 0 0;font-size:14.5px;color:var(--muted);}
+  --ring:#67E8F9;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow-md:0 6px 20px -8px rgba(0,0,0,.6), 0 2px 6px -2px rgba(0,0,0,.4);
+  --shadow-lg:0 24px 60px -24px rgba(0,0,0,.85), 0 8px 20px -12px rgba(0,0,0,.5);
+}
 
-  /* education / teaching */
-  .entry{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:16px 18px;
-    margin-bottom:10px;
-    display:grid;
-    grid-template-columns:130px 1fr;
-    gap:16px;
-  }
-  .entry .when{font-family:var(--mono);font-size:13px;color:var(--accent-deep);}
-  .entry .what strong{font-weight:600;}
-  .entry .what .where{color:var(--muted);font-size:14px;}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:16.5px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
 
-  /* skills */
-  .skills-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-  }
-  .skill-block{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:16px 18px;
-  }
-  .skill-block h3{
-    font-size:13px;
-    font-family:var(--sans);
-    font-weight:600;
-    text-transform:uppercase;
-    letter-spacing:.05em;
-    color:var(--accent-deep);
-    margin:0 0 10px;
-  }
-  .tag-row{display:flex;flex-wrap:wrap;gap:7px;}
-  .tag{
-    font-family:var(--mono);
-    font-size:12px;
-    padding:4px 10px;
-    border:1px solid var(--line);
-    border-radius:999px;
-    color:var(--ink);
-    background:var(--paper-warm);
-  }
+/* ambient field: dot grid + aurora */
+.bg-field{position:fixed;inset:0;z-index:-1;pointer-events:none;}
+.bg-field::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle at 1px 1px, var(--border-strong) 1px, transparent 0);
+  background-size:34px 34px;opacity:.45;
+  -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%, #000 0%, transparent 78%);
+          mask-image:radial-gradient(ellipse 90% 55% at 50% 0%, #000 0%, transparent 78%);
+}
+.bg-field i{position:absolute;border-radius:50%;filter:blur(90px);display:block;}
+.bg-field .g1{width:540px;height:540px;top:-220px;left:-150px;background:var(--primary-glow);}
+.bg-field .g2{width:420px;height:420px;top:220px;right:-170px;background:var(--primary-glow);opacity:.6;}
 
-  footer{
-    padding:36px 0 60px;
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--muted);
-    text-align:center;
-  }
-  footer a{color:var(--muted);border-bottom:1px solid var(--line);}
-  footer a:hover{color:var(--accent-deep);border-bottom-color:var(--accent-deep);}
+a{color:var(--primary-ink);text-decoration:none;}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:4px;}
+button{font:inherit;cursor:pointer;}
+img{max-width:100%;display:block;}
+::selection{background:var(--primary-soft);color:var(--fg);}
 
-  @media (max-width:640px){
-    nav ul{gap:12px;justify-content:center;width:100%;}
-    .nav-row{justify-content:center;text-align:center;}
-    .hero h1{font-size:30px;}
-    .pub, .entry{grid-template-columns:1fr;}
-    .pub .year, .entry .when{margin-bottom:2px;}
-    .skills-grid{grid-template-columns:1fr;}
-    .uq-callout{flex-direction:column;}
+.shell{width:100%;max-width:var(--shell);margin:0 auto;padding:0 clamp(20px,4vw,40px);}
+
+/* ---------- shared type ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--primary-ink);margin:0 0 var(--space-2);
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--primary);}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;margin:0;letter-spacing:-.018em;}
+h2{font-size:clamp(29px,3.6vw,42px);font-weight:700;}
+h3{font-size:19px;}
+p{margin:0 0 var(--space-2);}
+.lede{color:var(--fg-muted);font-size:clamp(16.5px,1.5vw,18.5px);max-width:var(--measure);}
+
+/* ---------- skip link ---------- */
+.skip{
+  position:fixed;left:16px;top:-70px;z-index:200;
+  background:var(--card);color:var(--fg);border:1px solid var(--border-strong);
+  padding:12px 18px;border-radius:var(--radius-sm);box-shadow:var(--shadow-md);
+  transition:top .18s var(--ease);
+}
+.skip:focus{top:16px;}
+
+/* ---------- progress + header ---------- */
+.progress{
+  position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;
+  background:linear-gradient(90deg,var(--primary),var(--primary-ink));
+  transform:scaleX(0);transform-origin:0 50%;
+}
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+          backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s var(--ease);
+}
+header.stuck{border-bottom-color:var(--border);}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);height:68px;}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:700;font-size:17.5px;color:var(--fg);}
+.brand .sig{
+  width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--primary),var(--primary-ink));
+  color:#fff;font-family:var(--font-mono);font-size:12.5px;font-weight:600;
+  box-shadow:0 4px 14px -4px var(--primary-glow);
+}
+:root[data-theme="dark"] .brand .sig{color:#04252B;}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0;}
+.nav-links a{
+  display:block;padding:9px 13px;border-radius:999px;
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--fg-muted);transition:color .2s var(--ease), background .2s var(--ease);
+}
+.nav-links a:hover{color:var(--fg);background:var(--bg-alt);}
+.nav-links a[aria-current="true"]{color:var(--primary-ink);background:var(--primary-soft);}
+.nav-tools{display:flex;align-items:center;gap:8px;}
+.icon-btn{
+  width:44px;height:44px;display:grid;place-items:center;
+  border:1px solid var(--border);background:var(--card);color:var(--fg-muted);
+  border-radius:12px;transition:color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease);
+}
+.icon-btn:hover{color:var(--primary-ink);border-color:var(--primary);transform:translateY(-1px);}
+.icon-btn svg{width:19px;height:19px;}
+:root[data-theme="dark"] .i-sun{display:none;}
+:root[data-theme="light"] .i-moon{display:none;}
+#menuBtn{display:none;}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(44px,7vw,88px) 0 clamp(36px,5vw,64px);}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,64px);align-items:center;}
+.hero h1{
+  font-size:clamp(44px,7.2vw,84px);font-weight:700;letter-spacing:-.038em;line-height:1.02;
+  margin:0 0 var(--space-2);
+}
+.hero h1 .last{
+  background:linear-gradient(100deg,var(--primary-ink) 8%,var(--primary) 58%,var(--primary-ink) 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .role{
+  font-family:var(--font-display);font-size:clamp(20px,2.3vw,28px);font-style:italic;
+  color:var(--fg-muted);margin:0 0 var(--space-3);max-width:32ch;line-height:1.35;
+}
+.hero .role b{font-style:normal;font-weight:700;color:var(--fg);}
+.hero .summary{color:var(--fg-muted);max-width:56ch;margin-bottom:var(--space-3);font-size:16px;}
+
+.portrait-wrap{position:relative;width:100%;max-width:300px;justify-self:end;aspect-ratio:1/1;}
+/* editorial double frame: soft halo + offset outline */
+.portrait-wrap::before{
+  content:"";position:absolute;inset:-26px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, var(--primary-glow), transparent 68%);
+  filter:blur(6px);
+}
+.portrait-wrap::after{
+  content:"";position:absolute;inset:-14px;border-radius:50%;
+  border:1.5px solid var(--primary);opacity:.5;z-index:0;
+  transition:transform .45s var(--ease),opacity .45s var(--ease);
+}
+.portrait-wrap:hover::after{transform:scale(1.05);opacity:.8;}
+.portrait{
+  position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  background:var(--bg-alt);box-shadow:var(--shadow-lg);border:1px solid var(--border);z-index:1;
+}
+/* the source photo is a tall 9:16 frame with the subject right of centre —
+   zoom and nudge so the circle crops to head-and-shoulders */
+.portrait img{
+  width:100%;height:100%;object-fit:cover;object-position:center 20%;
+  transform:scale(1.55) translate(-9%,4%);
+}
+.portrait-badge{
+  position:absolute;left:-14px;bottom:14px;z-index:2;
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow-md);
+  padding:8px 14px;border-radius:999px;white-space:nowrap;
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-muted);
+}
+.portrait-badge .dot{width:7px;height:7px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 4px rgba(22,163,74,.16);}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;
+  padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);
+  background:var(--card);color:var(--fg);font-size:14.5px;font-weight:700;
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
+}
+.btn svg{width:17px;height:17px;flex:none;}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--primary);color:var(--primary-ink);}
+.btn-primary{
+  background:linear-gradient(140deg,var(--primary-ink),var(--primary));
+  border-color:transparent;color:#fff;box-shadow:0 8px 22px -10px var(--primary-glow);
+}
+:root[data-theme="dark"] .btn-primary{color:#04252B;}
+.btn-primary:hover{color:#fff;filter:brightness(1.07);}
+:root[data-theme="dark"] .btn-primary:hover{color:#04252B;}
+
+/* ---------- stats ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
+  background:var(--border);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;margin-top:var(--space-5);
+}
+.stat{background:var(--card);padding:20px 22px;}
+.stat .num{
+  font-family:var(--font-display);font-size:clamp(30px,4vw,42px);font-weight:700;
+  line-height:1;letter-spacing:-.03em;color:var(--fg);display:block;
+}
+.stat .num sup{font-size:.42em;color:var(--primary-ink);top:-.9em;}
+.stat .label{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--fg-faint);margin-top:10px;display:block;line-height:1.5;
+}
+
+/* ---------- sections ---------- */
+section{padding:clamp(56px,8vw,100px) 0;scroll-margin-top:92px;}
+.sec-head{margin-bottom:var(--space-4);}
+.sec-head .num{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.16em;
+  color:var(--primary-ink);display:block;margin-bottom:10px;
+}
+.rule{height:1px;background:linear-gradient(90deg,var(--border-strong),transparent);margin-top:var(--space-3);}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:center;}
+.figure{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:22px 22px 16px;box-shadow:var(--shadow-md);margin:0;
+}
+.figure svg{width:100%;height:auto;display:block;}
+.figure figcaption{
+  font-family:var(--font-display);font-size:15px;font-style:italic;
+  color:var(--fg-muted);margin-top:16px;line-height:1.6;
+  padding-top:14px;border-top:1px solid var(--border);
+}
+.focus-list{list-style:none;margin:var(--space-3) 0 0;padding:0;display:grid;gap:12px;}
+.focus-list li{display:flex;gap:12px;align-items:flex-start;color:var(--fg-muted);font-size:15.5px;line-height:1.6;}
+.focus-list svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--primary);}
+.focus-list b{color:var(--fg);font-weight:700;}
+
+/* ---------- research ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--space-4);}
+.chip{
+  min-height:44px;padding:10px 16px;border-radius:999px;
+  border:1px solid var(--border-strong);background:var(--card);color:var(--fg-muted);
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  transition:color .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease);
+}
+.chip:hover{color:var(--fg);border-color:var(--primary);}
+.chip[aria-pressed="true"]{background:var(--primary-ink);border-color:var(--primary-ink);color:#fff;}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#04252B;}
+.chip .count{opacity:.6;margin-left:6px;}
+
+.pub-group{margin-bottom:var(--space-5);}
+.pub-group[hidden]{display:none;}
+.pub-group > h3{
+  font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--fg-faint);margin:0 0 var(--space-2);
+  display:flex;align-items:center;gap:12px;
+}
+.pub-group > h3::after{content:"";flex:1;height:1px;background:var(--border);}
+
+.pub{
+  position:relative;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 22px 20px 24px;margin-bottom:10px;
+  display:grid;grid-template-columns:66px minmax(0,1fr);gap:18px;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease);
+}
+.pub::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;
+  background:var(--primary);opacity:0;transition:opacity .22s var(--ease);
+}
+.pub:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--border-strong);}
+.pub:hover::before{opacity:1;}
+.pub .year{font-family:var(--font-mono);font-size:12.5px;color:var(--primary-ink);padding-top:3px;letter-spacing:.04em;}
+.pub .title{font-weight:700;font-size:16px;line-height:1.45;color:var(--fg);}
+.pub .authors{font-size:14px;color:var(--fg-muted);margin-top:8px;line-height:1.6;}
+.pub .authors b{color:var(--fg);font-weight:700;border-bottom:2px solid var(--primary);}
+.venue{
+  display:inline-flex;align-items:center;gap:7px;margin-top:10px;
+  padding:4px 11px;border-radius:999px;background:var(--bg-alt);border:1px solid var(--border);
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);
+}
+.venue svg{width:12px;height:12px;color:var(--primary);}
+.venue.preprint{background:var(--gold-soft);border-color:transparent;color:var(--gold-ink);}
+.venue.preprint svg{color:var(--gold);}
+
+.scholar-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-top:var(--space-2);}
+.scholar-link svg{width:16px;height:16px;transition:transform .2s var(--ease);}
+.scholar-link:hover svg{transform:translateX(4px);}
+
+/* ---------- honors timeline ---------- */
+.timeline{position:relative;padding-left:34px;margin:0;list-style:none;}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:1px;background:var(--border-strong);}
+.timeline li{position:relative;margin-bottom:var(--space-3);}
+.timeline li::before{
+  content:"";position:absolute;left:-30px;top:9px;width:11px;height:11px;border-radius:50%;
+  background:var(--card);border:2px solid var(--gold);box-shadow:0 0 0 4px var(--bg);
+}
+.timeline li.major::before{background:var(--gold);}
+.honor{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease);
+}
+.honor:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--border-strong);}
+.honor .meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;}
+.honor .yr{font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;color:var(--gold-ink);}
+.prize{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+  background:var(--gold-soft);color:var(--gold-ink);
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;font-weight:600;
+}
+.prize svg{width:12px;height:12px;}
+.honor p{margin:0;font-size:15.5px;color:var(--fg-muted);line-height:1.65;}
+.honor p b{color:var(--fg);font-weight:700;}
+
+/* ---------- repos ---------- */
+.repo{
+  display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px 24px;color:inherit;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease);
+}
+.repo:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--primary);}
+.repo-top{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.repo-name{font-family:var(--font-mono);font-size:15px;font-weight:600;color:var(--primary-ink);}
+.repo-name span{color:var(--fg-faint);font-weight:400;}
+.repo p{margin:12px 0 0;color:var(--fg-muted);font-size:15px;max-width:62ch;}
+.repo .arrow{width:18px;height:18px;color:var(--fg-faint);flex:none;transition:transform .22s var(--ease),color .22s var(--ease);}
+.repo:hover .arrow{transform:translate(3px,-3px);color:var(--primary-ink);}
+
+/* ---------- education / roles ---------- */
+.entry{
+  display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;
+  padding:20px 22px;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);margin-bottom:10px;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease);
+}
+.entry:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--border-strong);}
+.entry .when{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--primary-ink);padding-top:3px;}
+.entry .what strong{font-weight:700;font-size:16.5px;display:block;color:var(--fg);}
+.entry .where{color:var(--fg-muted);font-size:14.5px;margin-top:5px;line-height:1.6;}
+
+/* ---------- skills ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
+.skill{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease);
+}
+.skill:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--border-strong);}
+.skill-head{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+.skill-head .ic{
+  width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary-ink);
+}
+.skill-head .ic svg{width:18px;height:18px;}
+.skill-head h3{font-family:var(--font-body);font-size:14px;font-weight:700;letter-spacing:.01em;color:var(--fg);}
+.tags{display:flex;flex-wrap:wrap;gap:7px;}
+.tag{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.02em;padding:5px 11px;
+  border:1px solid var(--border);border-radius:999px;color:var(--fg-muted);background:var(--bg-alt);
+  white-space:nowrap;transition:color .18s var(--ease),border-color .18s var(--ease);
+}
+.tag:hover{color:var(--primary-ink);border-color:var(--primary);}
+
+/* ---------- contact ---------- */
+.contact-card{
+  position:relative;overflow:hidden;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:clamp(32px,5vw,56px);box-shadow:var(--shadow-md);text-align:center;
+}
+.contact-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 100% at 50% 0%, var(--primary-glow), transparent 70%);
+}
+.contact-card > *{position:relative;}
+.contact-card h2{margin-bottom:var(--space-2);}
+.contact-card .lede{margin:0 auto var(--space-3);}
+.contact-card .cta-row{justify-content:center;}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--border);padding:var(--space-4) 0 var(--space-5);}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:var(--fg-faint);}
+.foot a{color:var(--fg-muted);}
+.foot a:hover{color:var(--primary-ink);}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px;}
+
+/* ---------- back to top ---------- */
+#toTop{
+  position:fixed;right:22px;bottom:22px;z-index:40;
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s;
+  box-shadow:var(--shadow-md);
+}
+#toTop.show{opacity:1;visibility:visible;transform:none;}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(16px);}
+.reveal.in{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:var(--d,0ms);}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:var(--space-4);}
+  .portrait-wrap{justify-self:start;max-width:220px;order:-1;}
+  .about-grid{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:820px){
+  #menuBtn{display:grid;}
+  .nav-links{
+    position:absolute;left:0;right:0;top:68px;
+    flex-direction:column;align-items:stretch;gap:4px;
+    background:var(--card);border-bottom:1px solid var(--border);
+    padding:12px clamp(20px,4vw,40px) 18px;box-shadow:var(--shadow-md);
   }
+  .nav-links[hidden]{display:none;}
+  .nav-links a{padding:13px 14px;border-radius:var(--radius-sm);font-size:12px;}
+}
+@media (max-width:640px){
+  body{font-size:16px;}
+  .portrait-badge{left:0;bottom:4px;}
+  .pub,.entry{grid-template-columns:1fr;gap:6px;}
+  .pub .year,.entry .when{padding-top:0;}
+  .timeline{padding-left:26px;}
+  .timeline li::before{left:-23px;}
+  .foot{flex-direction:column;align-items:flex-start;}
+  #toTop{right:14px;bottom:14px;}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  .reveal{opacity:1;transform:none;}
+}
+
+/* ---------- print ---------- */
+@media print{
+  .bg-field,header,#toTop,.progress,.filters,.skip,.contact-card::before{display:none !important;}
+  body{background:#fff;color:#000;font-size:11pt;}
+  .reveal{opacity:1;transform:none;}
+  .pub,.entry,.honor,.skill,.repo{break-inside:avoid;box-shadow:none;}
+  section{padding:18px 0;}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav-row">
-    <div class="nav-name">Benyamin&nbsp;Gheiji</div>
-    <nav>
-      <ul>
-        <li><a href="#about">👋 About</a></li>
-        <li><a href="#research">📚 Research</a></li>
-        <li><a href="#honors">🏆 Honors</a></li>
-        <li><a href="#github">💻 GitHub</a></li>
-        <li><a href="#education">🎓 Education &amp; Teaching</a></li>
-        <li><a href="#skills">🛠️ Technical Skills</a></li>
+<div class="bg-field" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header id="siteHeader">
+  <div class="shell nav">
+    <a class="brand" href="#top">
+      <span class="sig" aria-hidden="true">BG</span>
+      <span>Benyamin&nbsp;Gheiji</span>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#honors">Honors</a></li>
+        <li><a href="#code">Code</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+
+    <div class="nav-tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main">
 
-  <section class="hero">
-    <div class="photo-frame">
-   
-      <img src="images/benyamin.jpg" alt="Benyamin Gheiji">
-    </div>
-    <h1>Benyamin Gheiji</h1>
-    <p class="role">🩺 Medical student &amp; ML/DL developer building AI for medical imaging</p>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="shell">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow reveal">Mashhad, Iran · Available for research collaboration</p>
+          <h1 class="reveal" style="--d:60ms">Benyamin<br><span class="last">Gheiji</span></h1>
+          <p class="role reveal" style="--d:120ms">Medical student &amp; <b>AI / medical imaging researcher</b>, focused on uncertainty quantification.</p>
+          <p class="summary reveal" style="--d:180ms">
+            I build deep learning models for radiology — segmentation, registration, classification, and
+            vision–language report generation — and work on making them report how confident they really are.
+          </p>
+          <div class="cta-row reveal" style="--d:240ms">
+            <a class="btn btn-primary" href="mailto:benyamingheiji@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6 9-6"/></svg>
+              Get in touch
+            </a>
+            <a class="btn" href="https://scholar.google.com/citations?user=0Fdy24gAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 1.5 8.5 12 14l10.5-5.5L12 3z"/><path d="M5.5 11v5.2c0 1.6 2.9 3.3 6.5 3.3s6.5-1.7 6.5-3.3V11"/></svg>
+              Google Scholar
+            </a>
+            <a class="btn" href="https://github.com/benyamin-gheiji" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 2v2.9c0 .3.2.6.7.5A10.2 10.2 0 0 0 12 1.8z"/></svg>
+              GitHub
+            </a>
+            <a class="btn" href="https://linkedin.com/in/benyamin-gheiji-4a0668260" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.4 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.03-3.3-2.02-3.3-2.02 0-2.33 1.57-2.33 3.2V21h-4V9z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
 
-    <div class="contact-row">
-      <a href="mailto:benyamingheiji@gmail.com">📧 Email</a>
-      <a href="https://scholar.google.com/citations?user=0Fdy24gAAAAJ&hl=en" target="_blank" rel="noopener">🎓 Google Scholar</a>
-      <a href="https://linkedin.com/in/benyamin-gheiji-4a0668260" target="_blank" rel="noopener">🔗 LinkedIn</a>
-      <a href="https://github.com/benyamin-gheiji" target="_blank" rel="noopener">💻 GitHub</a>
+        <div class="portrait-wrap reveal" style="--d:100ms">
+          <div class="portrait">
+            <img src="images/Benyamin.jpg" alt="Portrait of Benyamin Gheiji" width="300" height="300">
+          </div>
+          <span class="portrait-badge"><span class="dot" aria-hidden="true"></span>Open to collaboration</span>
+        </div>
+      </div>
+
+      <div class="stats reveal" style="--d:300ms">
+        <div class="stat"><span class="num" data-count="12">0</span><span class="label">Publications<br>&amp; preprints</span></div>
+        <div class="stat"><span class="num" data-count="6" data-plain="1">0</span><span class="label">Honors<br>&amp; awards</span></div>
+        <div class="stat"><span class="num" data-count="2" data-plain="1">0</span><span class="label">International<br>research prizes</span></div>
+        <div class="stat"><span class="num" data-count="2022" data-plain="1">0</span><span class="label">MD candidate<br>since</span></div>
+      </div>
     </div>
   </section>
 
+  <!-- ============ ABOUT ============ -->
   <section id="about">
-    <div class="eyebrow">about</div>
-    <h2>👋 Machine Learning, Medical Imaging, Uncertainty Quantification </h2>
-    <p class="lede">My research focuses on uncertainty-aware medical AI, with an emphasis on conformal prediction as a framework for producing statistically valid confidence estimates in deep learning systems. I aim to improve the reliability, calibration, and interpretability of deep learning models in medical imaging through uncertainty-aware methodologies.</p>
+    <div class="shell">
+      <div class="about-grid">
+        <div>
+          <div class="sec-head">
+            <span class="num">01 / About</span>
+            <h2>Medical imaging AI, built to be reliable.</h2>
+            <div class="rule"></div>
+          </div>
+          <p class="lede">
+            I'm a medical student and machine learning researcher working on <b>AI for medical imaging</b>.
+            My work spans segmentation, registration, classification, and vision–language report generation
+            across radiology — with a particular focus on <b>uncertainty quantification</b>, so that a model's
+            confidence is calibrated, interpretable, and safe to act on in clinical practice.
+          </p>
+          <ul class="focus-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 6v6c0 4.6 3.4 8.4 8 9.5 4.6-1.1 8-4.9 8-9.5V6l-8-3.5z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span><b>Imaging models end to end.</b> Deep learning on MRI and CT — segmentation, registration, classification, detection, and report drafting with vision–language models.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V18a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.3A7 7 0 0 0 12 3z"/><path d="M9.5 22h5"/></svg>
+              <span><b>Uncertainty quantification.</b> Calibration, Bayesian deep learning, ensembles, and conformal prediction — so a confident wrong answer never reaches the clinician unflagged.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h3M8 16h8M8 8h8"/></svg>
+              <span><b>Open infrastructure.</b> Building NeuroAIHub so radiology imaging datasets are discoverable, curated, and reusable.</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="figure reveal">
+          <svg viewBox="0 0 440 300" role="img" aria-labelledby="figTitle figDesc">
+            <title id="figTitle">A radiologist reading an AI result that reports its own uncertainty</title>
+            <desc id="figDesc">A clinician sits at a reading workstation. The screen shows a chest radiograph with a highlighted nodule beside an AI assessment: a possible finding, a wide and low confidence range rather than a single number, and a banner advising a second read because the model is uncertain.</desc>
+
+            <!-- desk -->
+            <line x1="16" y1="266" x2="424" y2="266" stroke="var(--border-strong)" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- clinician, seen from behind -->
+            <path d="M74,172 v22" stroke="var(--primary-ink)" stroke-width="24" stroke-linecap="butt" opacity=".9"/>
+            <path d="M24,266 C24,216 44,190 74,190 C104,190 124,216 124,266 Z" fill="var(--card)" stroke="var(--border-strong)" stroke-width="1.5"/>
+            <path d="M60,193 L74,210 L88,193" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="74" cy="156" r="21" fill="var(--primary-ink)"/>
+            <path d="M63,200 C57,222 67,236 78,232" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="80" cy="232" r="4" fill="var(--primary)"/>
+
+            <!-- monitor -->
+            <rect x="150" y="36" width="266" height="180" rx="13" fill="var(--card)" stroke="var(--border-strong)" stroke-width="1.5"/>
+            <rect x="272" y="216" width="22" height="26" fill="var(--border-strong)"/>
+            <rect x="244" y="242" width="78" height="8" rx="4" fill="var(--border-strong)"/>
+            <rect x="162" y="48" width="242" height="156" rx="8" fill="var(--bg-alt)"/>
+
+            <!-- chest radiograph with a highlighted finding -->
+            <rect x="176" y="62" width="86" height="86" rx="7" fill="#0B1F24"/>
+            <g stroke="#E8F5F2" fill="none" stroke-linecap="round">
+              <!-- clavicles -->
+              <path d="M215,78 C205,73 196,75 190,81" stroke-width="2" opacity=".5"/>
+              <path d="M223,78 C233,73 242,75 248,81" stroke-width="2" opacity=".5"/>
+              <!-- ribs -->
+              <g stroke-width="1.5" opacity=".42">
+                <path d="M216,86 C204,85 193,93 188,105"/><path d="M222,86 C234,85 245,93 250,105"/>
+                <path d="M216,96 C204,95 193,103 188,115"/><path d="M222,96 C234,95 245,103 250,115"/>
+                <path d="M216,106 C205,105 195,112 190,123"/><path d="M222,106 C233,105 243,112 248,123"/>
+                <path d="M216,116 C206,115 197,121 193,130"/><path d="M222,116 C232,115 241,121 245,130"/>
+              </g>
+              <!-- diaphragm -->
+              <g stroke-width="1.6" opacity=".38">
+                <path d="M187,140 C193,130 206,128 214,137"/><path d="M224,137 C232,128 245,130 251,140"/>
+              </g>
+            </g>
+            <!-- spine -->
+            <rect x="216.5" y="74" width="5" height="60" rx="2.5" fill="#E8F5F2" opacity=".12"/>
+            <g stroke="#0B1F24" stroke-width="1" opacity=".5">
+              <path d="M216.5,86 h5"/><path d="M216.5,98 h5"/><path d="M216.5,110 h5"/><path d="M216.5,122 h5"/>
+            </g>
+            <!-- cardiac shadow -->
+            <path d="M219,98 C208,98 199,108 200,120 C201,130 209,136 219,136 Z" fill="#E8F5F2" opacity=".18"/>
+            <!-- the finding under question -->
+            <circle cx="240" cy="93" r="5" fill="var(--gold)" opacity=".9"/>
+            <circle cx="240" cy="93" r="9.5" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 3" opacity=".65"/>
+
+            <!-- AI assessment panel -->
+            <g font-family="JetBrains Mono, monospace">
+              <text x="278" y="74" font-size="8" letter-spacing="1.1" fill="var(--fg-faint)">AI ASSESSMENT</text>
+            </g>
+            <text x="278" y="95" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" font-weight="700" fill="var(--fg)">Possible finding</text>
+
+            <!-- a wide, low confidence range rather than a single number -->
+            <rect x="278" y="105" width="112" height="7" rx="3.5" fill="var(--border)"/>
+            <rect x="316" y="105" width="41" height="7" rx="3.5" fill="var(--primary)" opacity=".45"/>
+            <line x1="316" y1="100" x2="316" y2="117" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="357" y1="100" x2="357" y2="117" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="335" y="99" width="3.4" height="19" rx="1.7" fill="var(--primary-ink)"/>
+            <g font-family="JetBrains Mono, monospace">
+              <text x="278" y="133" font-size="8" letter-spacing="1" fill="var(--fg-muted)">34–71% CONFIDENCE</text>
+            </g>
+
+            <!-- uncertainty flag -->
+            <rect x="176" y="160" width="214" height="26" rx="13" fill="var(--gold-soft)"/>
+            <circle cx="192" cy="173" r="5.5" fill="none" stroke="var(--gold)" stroke-width="1.6"/>
+            <path d="M192,170 v3.4M192,176.4 v0.6" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/>
+            <g font-family="JetBrains Mono, monospace">
+              <text x="205" y="177" font-size="8" letter-spacing="1" fill="var(--gold-ink)">UNCERTAIN — SECOND READ ADVISED</text>
+            </g>
+          </svg>
+          <figcaption>Instead of one confident number, the model reports a range — and says when a case deserves a closer look.</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
+  <!-- ============ RESEARCH ============ -->
   <section id="research">
-    <div class="eyebrow">selected publications</div>
-    <h2>📚 Research</h2>
-
-    <div class="pub-group">
-      <h3>Conformal prediction &amp; uncertainty quantification</h3>
-
-      <div class="pub">
-        <div class="year">2026</div>
-        <div>
-          <div class="title">CONReg: Uncertainty-Aware Medical Image Registration Using Conformal Prediction</div>
-          <div class="meta"><span class="venue">Journal of Imaging Informatics in Medicine</span> · <strong>Gheiji B</strong>, Elyassirad D, Vatanparast M, Ahmadzadeh AM, Faghani S, Tavakoli M</div>
-        </div>
+    <div class="shell">
+      <div class="sec-head">
+        <span class="num">02 / Research</span>
+        <h2>Selected publications</h2>
+        <p class="lede" style="margin-top:14px">Peer-reviewed articles and preprints across medical imaging AI — radiogenomics, segmentation and registration, vision–language report generation, and imaging data infrastructure — with a recurring focus on uncertainty quantification.</p>
+        <div class="rule"></div>
       </div>
 
-      <div class="pub">
-        <div class="year">2026</div>
-        <div>
-          <div class="title">CONRep: Uncertainty-Aware Vision-Language Report Drafting Using Conformal Prediction</div>
-          <div class="meta"><span class="venue">arXiv</span> · Elyassirad D, <strong>Gheiji B</strong>, Vatanparast M, Ahmadzadeh AM, Agah SA, Moassefi M, Tavakoli M, Faghani S </div>
-        </div>
+      <div class="filters" role="group" aria-label="Filter publications by topic">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="count">12</span></button>
+        <button class="chip" type="button" data-filter="uq" aria-pressed="false">Uncertainty <span class="count">4</span></button>
+        <button class="chip" type="button" data-filter="infra" aria-pressed="false">Infrastructure <span class="count">1</span></button>
+        <button class="chip" type="button" data-filter="glioma" aria-pressed="false">Radiogenomics <span class="count">5</span></button>
+        <button class="chip" type="button" data-filter="trauma" aria-pressed="false">Hemorrhage <span class="count">2</span></button>
       </div>
 
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">CONSeg: Voxelwise Uncertainty Quantification for Glioma Segmentation Using Conformal Prediction</div>
-          <div class="meta"><span class="venue">American Journal of Neuroradiology</span> · Elyassirad D, <strong>Gheiji B</strong>, Vatanparast M, Ahmadzadeh AM, Faghani S</div>
+      <div id="pubList">
+
+        <div class="pub-group" data-topic="uq">
+          <h3>Uncertainty quantification in medical imaging</h3>
+
+          <article class="pub reveal">
+            <div class="year">2026</div>
+            <div>
+              <div class="title">CONReg: Uncertainty-Aware Medical Image Registration Using Conformal Prediction</div>
+              <div class="authors"><b>Gheiji B</b>, Elyassirad D, Vatanparast M, Ahmadzadeh AM, Faghani S, Tavakoli M</div>
+              <span class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M8 9.5h8M8 13.5h5"/></svg>Journal of Imaging Informatics in Medicine</span>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="year">2026</div>
+            <div>
+              <div class="title">CONRep: Uncertainty-Aware Vision-Language Report Drafting Using Conformal Prediction</div>
+              <div class="authors">Elyassirad D, <b>Gheiji B</b>, Vatanparast M, Ahmadzadeh AM, Agah SA, Moassefi M, Tavakoli M, Faghani S</div>
+              <span class="venue preprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4"/></svg>arXiv preprint</span>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="year">2025</div>
+            <div>
+              <div class="title">CONSeg: Voxelwise Uncertainty Quantification for Glioma Segmentation Using Conformal Prediction</div>
+              <div class="authors">Elyassirad D, <b>Gheiji B</b>, Vatanparast M, Ahmadzadeh AM, Faghani S</div>
+              <span class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M8 9.5h8M8 13.5h5"/></svg>American Journal of Neuroradiology</span>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="year">2025</div>
+            <div>
+              <div class="title">Predicting IDH Mutation in Glioma Patients Using Deep Learning Algorithms with Conformal Prediction</div>
+              <div class="authors">Elyassirad D, <b>Gheiji B</b>, Vatanparast M, Ahmadzadeh AM, Masoudi M, Gholami M, Moassefi M, Faghani S</div>
+              <span class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M8 9.5h8M8 13.5h5"/></svg>Journal of Imaging Informatics in Medicine</span>
+            </div>
+          </article>
         </div>
+
+        <div class="pub-group" data-topic="infra">
+          <h3>Imaging data science &amp; AI infrastructure</h3>
+          <article class="pub reveal">
+            <div class="year">2026</div>
+            <div>
+              <div class="title">NeuroAIHub: An AI-Driven Framework for Automated Curation and Discovery of Neuroradiology Datasets</div>
+              <div class="authors"><b>Gheiji B</b>, Moradi S, Vatanparast M, Shokrani S, Bagherzadeh MA, Elyassirad D, Akinmuleya OI, Goodarzi S, Heidari-Foroozan M, Moassefi M, Rudie JD, Calabrese E, Jain R, Faghani S</div>
+              <span class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M8 9.5h8M8 13.5h5"/></svg>American Journal of Neuroradiology</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="pub-group" data-topic="glioma">
+          <h3>Radiogenomics &amp; explainable AI</h3>
+
+          <article class="pub reveal">
+            <div class="year">2026</div>
+            <div>
+              <div class="title">UPhAIR: A Hybrid Pipeline for Generating Understandable Post-hoc AI Reports in Glioma IDH Mutation Status Prediction</div>
+              <div class="authors">Gorji A, Shahverdi H, Saberi A, <b>Gheiji B</b>, Farahani S, Azemi G, Di Ieva A</div>
+              <span class="venue preprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4"/></svg>medRxiv preprint</span>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="year">2026</div>
+            <div>
+              <div class="title">Radiomics and Deep Learning Models for Predicting Glioma p53 Status: A Diagnostic Accuracy Systematic Review and Meta-Analysis of MRI Studies</div>
+              <div class="authors">Ahmadzadeh AM, Ashoobi MA, Lomer NB, Vatanparast M, <b>Gheiji B</b>, Elyassirad D, Faghani S</div>
+              <span class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M8 9.5h8M8 13.5h5"/></svg>Clinical Imaging</span>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="year">2025</div>
+            <div>
+              <div class="title">MRI-Derived Deep Learning Models for Predicting 1p/19q Codeletion Status in Glioma Patients: A Systematic Review and Meta-Analysis</div>
+              <div class="authors">Ahmadzadeh AM, Broomand Lomer N, Ashoobi MA, Elyassirad D, <b>Gheiji B</b>, Vatanparast M, Rostami A, Abouei Mehrizi MA, Tabari A, Bathla G, Faghani S</div>
+              <span class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M8 9.5h8M8 13.5h5"/></svg>Neuroradiology</span>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="year">2025</div>
+            <div>
+              <div class="title">Improving Radiomics-Based IDH1 Prediction in Glioma Patients Using Semi-Supervised Machine Learning Models</div>
+              <div class="authors">Ahmadzadeh AM, Jafarnezhad A, Elyassirad D, Vatanparast M, <b>Gheiji B</b>, Faghani S</div>
+              <span class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M8 9.5h8M8 13.5h5"/></svg>BMC Medical Imaging</span>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="year">2024</div>
+            <div>
+              <div class="title">Comparative Analysis of 2D and 3D ResNet Architectures for IDH and MGMT Mutation Detection in Glioma Patients</div>
+              <div class="authors">Elyassirad D, <b>Gheiji B</b>, Vatanparast M, Ahmadzadeh AM, Kamandi N, Soleimanian A, Salehi S, Faghani S</div>
+              <span class="venue preprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4"/></svg>arXiv preprint</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="pub-group" data-topic="trauma">
+          <h3>Hemorrhage &amp; trauma imaging AI</h3>
+
+          <article class="pub reveal">
+            <div class="year">2025</div>
+            <div>
+              <div class="title">Predicting Epidural Hematoma Expansion in Traumatic Brain Injury: A Machine Learning Approach</div>
+              <div class="authors">Hasanpour M, Elyassirad D, <b>Gheiji B</b>, Vatanparast M, Keykhosravi E, Shafiei M, Daneshkhah S, Fayyazi A, Faghani S</div>
+              <span class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M8 9.5h8M8 13.5h5"/></svg>The Neuroradiology Journal</span>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="year">2025</div>
+            <div>
+              <div class="title">Application of Deep Learning for Predicting Hematoma Expansion in Intracerebral Hemorrhage Using CT Scans: A Systematic Review and Meta-Analysis</div>
+              <div class="authors">Ahmadzadeh AM, Ashoobi MA, Broomand Lomer N, Elyassirad D, <b>Gheiji B</b>, Vatanparast M, Bathla G, Tu L</div>
+              <span class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M8 9.5h8M8 13.5h5"/></svg>La Radiologia Medica</span>
+            </div>
+          </article>
+        </div>
+
       </div>
 
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">Predicting IDH Mutation in Glioma Patients Using Deep Learning Algorithms with Conformal Prediction</div>
-          <div class="meta"><span class="venue">Journal of Imaging Informatics in Medicine</span> · Elyassirad D, <strong>Gheiji B</strong>, Vatanparast M, Ahmadzadeh AM, Masoudi M, Gholami M, Moassefi M, Faghani S</div>
-        </div>
-      </div>
+      <a class="scholar-link" href="https://scholar.google.com/citations?user=0Fdy24gAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+        Full publication list on Google Scholar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
     </div>
-
-    <div class="pub-group">
-      <h3>Neuroradiology data science &amp; AI infrastructure</h3>
-      <div class="pub">
-        <div class="year">2026</div>
-        <div>
-          <div class="title">NeuroAIHub: An AI-Driven Framework for Automated Curation and Discovery of Neuroradiology Datasets</div>
-          <div class="meta"><span class="venue">American Journal of Neuroradiology</span> · <strong>Gheiji B</strong>, Moradi S, Vatanparast M, Shokrani S, Bagherzadeh MA, Elyassirad D, Akinmuleya OI, Goodarzi S, Heidari-Foroozan M, Moassefi M, Rudie JD, Calabrese E, Jain R, Faghani S</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-group">
-      <h3>Glioma radiogenomics &amp; explainable AI</h3>
-      <div class="pub">
-        <div class="year">2026</div>
-        <div>
-          <div class="title">UPhAIR: A Hybrid Pipeline for Generating Understandable Post-hoc AI Reports in Glioma IDH Mutation Status Prediction</div>
-          <div class="meta"><span class="venue">medRxiv</span> · Gorji A, Shahverdi H, Saberi A, <strong>Gheiji B</strong>, Farahani S, Azemi G, Di Ieva A</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2026</div>
-        <div>
-          <div class="title">Radiomics and Deep Learning Models for Predicting Glioma p53 Status: A Diagnostic Accuracy Systematic Review and Meta-Analysis of MRI Studies</div>
-          <div class="meta"><span class="venue">Clinical Imaging</span> · Ahmadzadeh AM, Ashoobi MA, Lomer NB, Vatanparast M, <strong>Gheiji B</strong>, Elyassirad D, Faghani S</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">MRI-Derived Deep Learning Models for Predicting 1p/19q Codeletion Status in Glioma Patients: A Systematic Review and Meta-Analysis</div>
-          <div class="meta"><span class="venue">Neuroradiology</span> · Ahmadzadeh AM, Broomand Lomer N, Ashoobi MA, Elyassirad D, <strong>Gheiji B</strong>, Vatanparast M, Rostami A, Abouei Mehrizi MA, Tabari A, Bathla G, Faghani S</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">Improving Radiomics-Based IDH1 Prediction in Glioma Patients Using Semi-Supervised Machine Learning Models</div>
-          <div class="meta"><span class="venue">BMC Medical Imaging</span> · Ahmadzadeh AM, Jafarnezhad A, Elyassirad D, Vatanparast M, <strong>Gheiji B</strong>, Faghani S</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2024</div>
-        <div>
-          <div class="title">Comparative Analysis of 2D and 3D ResNet Architectures for IDH and MGMT Mutation Detection in Glioma Patients</div>
-          <div class="meta"><span class="venue">arXiv</span> · Elyassirad D, <strong>Gheiji B</strong>, Vatanparast M, Ahmadzadeh AM, Kamandi N, Soleimanian A, Salehi S, Faghani S</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-group">
-      <h3>Neurotrauma &amp; cerebrovascular imaging AI</h3>
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">Predicting Epidural Hematoma Expansion in Traumatic Brain Injury: A Machine Learning Approach</div>
-          <div class="meta"><span class="venue">The Neuroradiology Journal</span> · Hasanpour M, Elyassirad D, <strong>Gheiji B</strong>, Vatanparast M, Keykhosravi E, Shafiei M, Daneshkhah S, Fayyazi A, Faghani S</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">Application of Deep Learning for Predicting Hematoma Expansion in Intracerebral Hemorrhage Using CT Scans: A Systematic Review and Meta-Analysis</div>
-          <div class="meta"><span class="venue">La Radiologia Medica</span> · Ahmadzadeh AM, Ashoobi MA, Broomand Lomer N, Elyassirad D, <strong>Gheiji B</strong>, Vatanparast M, Bathla G, Tu L</div>
-        </div>
-      </div>
-    </div>
-
-    <p style="margin-top:24px;"><a href="https://scholar.google.com/citations?user=0Fdy24gAAAAJ&hl=en" target="_blank" rel="noopener">→ full list on Google Scholar</a></p>
   </section>
 
+  <!-- ============ HONORS ============ -->
   <section id="honors">
-    <div class="eyebrow">honors and awards</div>
-    <h2>🏆 Honors</h2>
+    <div class="shell">
+      <div class="sec-head">
+        <span class="num">03 / Honors</span>
+        <h2>Awards &amp; recognition</h2>
+        <div class="rule"></div>
+      </div>
 
-    <div class="award">
-      <span class="year">2026</span>
-      <p>Winner of the 2026 <strong>SIIM Helen and Paul Chang Foundation New Investigator award</strong> (USA) for our work on CONRep: Uncertainty-Aware Vision-Language Report Drafting Using Conformal Prediction, and winning <strong>$1250 prize</strong> (2026).</p>
-    </div>
-    <div class="award">
-      <span class="year">2025</span>
-      <p>Winner of the 2025 <strong>John L. Ulmer Award at ASFNR</strong> (USA) for our work on CONSeg: Voxelwise Uncertainty Quantification for Glioma Segmentation Using Conformal Prediction, and winning <strong>$1000 prize</strong> (2025).</p>
-    </div>
-    <div class="award">
-      <span class="year">2024</span>
-      <p><strong>1st Rank</strong> among presented abstracts in the Artificial Intelligence and Data Science Panel at the 25th Annual Congress of Research and Technology of Iranian Medical Sciences Students, 2024.</p>
-    </div>
-    <div class="award">
-      <span class="year">2023</span>
-      <p><strong>1st Rank, Artificial Intelligence in Medical Sciences Idea Challenge</strong> — Final Round, organized by the Student Research Committee, Mashhad University of Medical Sciences, 2023.</p>
-    </div>
-    <div class="award">
-      <span class="year">2024</span>
-      <p>Recognized among the <strong>top-ranked abstracts at the AIH Congress</strong>, held by Sharif University of Technology and Iran University of Medical Sciences, 2024.</p>
-    </div>
-    <div class="award">
-      <span class="year">2023</span>
-      <p><strong>Bronze Medalist</strong>, 15th National Entrepreneurship Olympiad for Iranian Medical Sciences Students, Iran, 2023.</p>
+      <ol class="timeline">
+        <li class="major reveal">
+          <div class="honor">
+            <div class="meta">
+              <span class="yr">2026</span>
+              <span class="prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg>$1,250 prize</span>
+            </div>
+            <p>Winner of the 2026 <b>SIIM Helen and Paul Chang Foundation New Investigator Award</b> (USA) for our work on <i>CONRep: Uncertainty-Aware Vision-Language Report Drafting Using Conformal Prediction</i>.</p>
+          </div>
+        </li>
+        <li class="major reveal">
+          <div class="honor">
+            <div class="meta">
+              <span class="yr">2025</span>
+              <span class="prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg>$1,000 prize</span>
+            </div>
+            <p>Winner of the 2025 <b>John L. Ulmer Award at ASFNR</b> (USA) for our work on <i>CONSeg: Voxelwise Uncertainty Quantification for Glioma Segmentation Using Conformal Prediction</i>.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="honor">
+            <div class="meta"><span class="yr">2024</span></div>
+            <p><b>1st Rank</b> among presented abstracts in the Artificial Intelligence and Data Science Panel at the 25th Annual Congress of Research and Technology of Iranian Medical Sciences Students.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="honor">
+            <div class="meta"><span class="yr">2024</span></div>
+            <p>Recognized among the <b>top-ranked abstracts at the AIH Congress</b>, held by Sharif University of Technology and Iran University of Medical Sciences.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="honor">
+            <div class="meta"><span class="yr">2023</span></div>
+            <p><b>1st Rank, Artificial Intelligence in Medical Sciences Idea Challenge</b> — Final Round, organized by the Student Research Committee, Mashhad University of Medical Sciences.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="honor">
+            <div class="meta"><span class="yr">2023</span></div>
+            <p><b>Bronze Medalist</b>, 15th National Entrepreneurship Olympiad for Iranian Medical Sciences Students, Iran.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section id="github">
-    <div class="eyebrow">open source</div>
-    <h2>💻 GitHub Repositories</h2>
+  <!-- ============ CODE ============ -->
+  <section id="code">
+    <div class="shell">
+      <div class="sec-head">
+        <span class="num">04 / Open source</span>
+        <h2>Code &amp; datasets</h2>
+        <div class="rule"></div>
+      </div>
 
-    <div class="repo-card">
-      <div class="repo-name">NeuroAIHub-Registry <span>/ NeuroAIHub</span></div>
-      <p>The dataset registry and code behind NeuroAIHub — an AI-driven framework for automated curation and discovery of neuroradiology datasets.</p>
-      <p style="margin-top:12px;"><a href="https://github.com/NeuroAIHub-Registry/NeuroAIHub" target="_blank" rel="noopener">→ github.com/NeuroAIHub-Registry/NeuroAIHub</a></p>
-    </div>
+      <a class="repo reveal" href="https://github.com/NeuroAIHub-Registry/NeuroAIHub" target="_blank" rel="noopener">
+        <div class="repo-top">
+          <span class="repo-name">NeuroAIHub-Registry<span>/</span>NeuroAIHub</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </div>
+        <p>The dataset registry and code behind NeuroAIHub — an AI-driven framework for the automated curation and discovery of radiology imaging datasets.</p>
+      </a>
 
-    <p style="margin-top:16px;"><a href="https://github.com/benyamin-gheiji" target="_blank" rel="noopener">→ see more on my GitHub profile</a></p>
-  </section>
-
-  <section id="education">
-    <div class="eyebrow">background</div>
-    <h2>🎓 Education &amp; Teaching</h2>
-
-    <div class="entry">
-      <div class="when">2022–present</div>
-      <div class="what"><strong>Doctor of Medicine (MD)</strong><div class="where">Mashhad University of Medical Sciences, Iran</div></div>
-    </div>
-    <div class="entry">
-      <div class="when">2025</div>
-      <div class="what"><strong>AI Fundamentals in Healthcare — Workshop Instructor</strong><div class="where">Student Research Committee, MUMS · designed and delivered an AI fundamentals workshop series for medical students</div></div>
-    </div>
-    <div class="entry">
-      <div class="when">2023</div>
-      <div class="what"><strong>Research Mentor</strong><div class="where">Student Research Committee, MUMS · mentored students in research methodology and academic workflow</div></div>
-    </div>
-    <div class="entry">
-      <div class="when">ongoing</div>
-      <div class="what"><strong>Peer Reviewer</strong><div class="where">PLOS ONE</div></div>
+      <p style="margin-top:var(--space-3)">
+        <a class="scholar-link" href="https://github.com/benyamin-gheiji" target="_blank" rel="noopener">
+          More on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </p>
     </div>
   </section>
 
+  <!-- ============ BACKGROUND ============ -->
+  <section id="background">
+    <div class="shell">
+      <div class="sec-head">
+        <span class="num">05 / Background</span>
+        <h2>Education, teaching &amp; service</h2>
+        <div class="rule"></div>
+      </div>
+
+      <div class="entry reveal">
+        <div class="when">2022 — present</div>
+        <div class="what">
+          <strong>Doctor of Medicine (MD)</strong>
+          <div class="where">Mashhad University of Medical Sciences, Iran</div>
+        </div>
+      </div>
+      <div class="entry reveal">
+        <div class="when">2025</div>
+        <div class="what">
+          <strong>Workshop Instructor — AI Fundamentals in Healthcare</strong>
+          <div class="where">Student Research Committee, MUMS · Designed and delivered an AI fundamentals workshop series for medical students.</div>
+        </div>
+      </div>
+      <div class="entry reveal">
+        <div class="when">2023</div>
+        <div class="what">
+          <strong>Research Mentor</strong>
+          <div class="where">Student Research Committee, MUMS · Mentored students in research methodology and academic workflow.</div>
+        </div>
+      </div>
+      <div class="entry reveal">
+        <div class="when">Ongoing</div>
+        <div class="what">
+          <strong>Peer Reviewer</strong>
+          <div class="where">PLOS ONE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
   <section id="skills">
-    <div class="eyebrow">technical skills</div>
-    <h2>🛠️ Technical Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-block">
-        <h3>💻 Programming</h3>
-        <div class="tag-row">
-          <span class="tag">Python (advanced)</span><span class="tag">SQL (basic–intermediate)</span>
+    <div class="shell">
+      <div class="sec-head">
+        <span class="num">06 / Toolkit</span>
+        <h2>Technical skills</h2>
+        <div class="rule"></div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill reveal">
+          <div class="skill-head">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg></span>
+            <h3>Programming</h3>
+          </div>
+          <div class="tags"><span class="tag">Python — advanced</span><span class="tag">SQL — intermediate</span></div>
+        </div>
+
+        <div class="skill reveal">
+          <div class="skill-head">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5.2A3 3 0 0 0 9 17a3 3 0 0 0 6 0 3 3 0 0 0 2-5.8A3 3 0 0 0 15 6a3 3 0 0 0-3-3z"/><path d="M12 3v18"/></svg></span>
+            <h3>Machine learning &amp; deep learning</h3>
+          </div>
+          <div class="tags">
+            <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Scikit-learn</span>
+            <span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span>
+            <span class="tag">CNNs</span><span class="tag">Vision Transformers</span><span class="tag">LLMs</span><span class="tag">VLMs</span>
+            <span class="tag">Segmentation</span><span class="tag">Registration</span><span class="tag">Detection</span><span class="tag">Image Generation</span>
+          </div>
+        </div>
+
+        <div class="skill reveal">
+          <div class="skill-head">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span>
+            <h3>Medical imaging</h3>
+          </div>
+          <div class="tags">
+            <span class="tag">MRI / CT Preprocessing</span><span class="tag">MONAI</span><span class="tag">NIfTI / DICOM</span>
+            <span class="tag">Registration</span><span class="tag">Augmentation</span>
+            <span class="tag">Radiology Workflows</span><span class="tag">Radiomics</span>
+          </div>
+        </div>
+
+        <div class="skill reveal">
+          <div class="skill-head">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c4-8 6 4 9-2s5 2 9-6"/><path d="M3 21h18"/></svg></span>
+            <h3>Uncertainty quantification</h3>
+          </div>
+          <div class="tags">
+            <span class="tag">Calibration</span><span class="tag">Bayesian Deep Learning</span>
+            <span class="tag">Variational Inference</span><span class="tag">MC Dropout</span>
+            <span class="tag">Deep Ensembles</span><span class="tag">Evidential DL</span>
+            <span class="tag">Conformal Prediction</span>
+          </div>
+        </div>
+
+        <div class="skill reveal">
+          <div class="skill-head">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg></span>
+            <h3>Agentic AI &amp; LLM applications</h3>
+          </div>
+          <div class="tags">
+            <span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">RAG</span>
+            <span class="tag">Tool Use</span><span class="tag">Multi-Step Reasoning</span>
+            <span class="tag">Prompt Engineering</span><span class="tag">LLM Evaluation</span>
+            <span class="tag">FAISS</span><span class="tag">Chroma</span><span class="tag">Semantic Search</span>
+          </div>
+        </div>
+
+        <div class="skill reveal">
+          <div class="skill-head">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="m12 12 8-4.5M12 12v9M12 12 4 7.5"/></svg></span>
+            <h3>MLOps &amp; deployment</h3>
+          </div>
+          <div class="tags">
+            <span class="tag">MLflow</span><span class="tag">Weights &amp; Biases</span><span class="tag">Airflow</span>
+            <span class="tag">Docker</span><span class="tag">Terraform</span><span class="tag">Grafana</span>
+            <span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Git / GitHub</span><span class="tag">CI/CD</span>
+          </div>
+        </div>
+
+        <div class="skill reveal">
+          <div class="skill-head">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.95 5.5 5.5 0 0 1 10.7-1.3A4.5 4.5 0 0 1 17.5 18H7z"/></svg></span>
+            <h3>Cloud &amp; computing <span style="font-weight:400;color:var(--fg-faint)">— familiar</span></h3>
+          </div>
+          <div class="tags"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Azure ML</span></div>
         </div>
       </div>
-      <div class="skill-block">
-        <h3>🧠 Machine learning &amp; deep learning</h3>
-        <div class="tag-row">
-          <span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Scikit-learn</span>
-          <span class="tag">PyTorch</span><span class="tag">TensorFlow</span>
-          <span class="tag">CNNs</span><span class="tag">Vision Transformers</span><span class="tag">LLMs</span><span class="tag">VLMs</span>
-          <span class="tag">Regression</span><span class="tag">Classification</span><span class="tag">Segmentation</span>
-          <span class="tag">Registration</span><span class="tag">Object Detection</span><span class="tag">Image Generation</span>
-        </div>
-      </div>
-      <div class="skill-block">
-        <h3>📐 Uncertainty quantification</h3>
-        <div class="tag-row">
-          <span class="tag">Conformal Prediction</span><span class="tag">Bayesian Deep Learning</span><span class="tag">Variational Inference</span>
-          <span class="tag">Monte Carlo Dropout</span><span class="tag">Deep Ensembles</span><span class="tag">Evidential Deep Learning</span>
-        </div>
-      </div>
-      <div class="skill-block">
-        <h3>🩻 Medical imaging</h3>
-        <div class="tag-row">
-          <span class="tag">MRI / CT Preprocessing</span><span class="tag">MONAI</span><span class="tag">Registration</span>
-          <span class="tag">Augmentation</span><span class="tag">NIfTI / DICOM</span><span class="tag">Neuroimaging Workflows</span>
-          <span class="tag">Radiomics</span>
-        </div>
-      </div>
-      <div class="skill-block">
-        <h3>🤖 Agentic AI &amp; LLM applications</h3>
-        <div class="tag-row">
-          <span class="tag">Agentic AI Systems</span><span class="tag">LangChain</span><span class="tag">LangGraph</span>
-          <span class="tag">RAG</span><span class="tag">Tool Use / Function Calling</span><span class="tag">Multi-Step Reasoning</span>
-          <span class="tag">Prompt Engineering</span><span class="tag">LLM Evaluation</span>
-          <span class="tag">Vector Databases</span><span class="tag">FAISS</span><span class="tag">Chroma</span>
-          <span class="tag">Semantic Search</span><span class="tag">LLM App Orchestration</span>
-        </div>
-      </div>
-      <div class="skill-block">
-        <h3>🚀 MLOps &amp; deployment</h3>
-        <div class="tag-row">
-          <span class="tag">MLflow</span><span class="tag">Weights &amp; Biases</span><span class="tag">Airflow</span>
-          <span class="tag">Docker</span><span class="tag">Terraform</span><span class="tag">Grafana</span>
-          <span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Git / GitHub</span><span class="tag">CI/CD</span>
-        </div>
-      </div>
-      <div class="skill-block">
-        <h3>☁️ Cloud &amp; computing (basic familiarity)</h3>
-        <div class="tag-row">
-          <span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Azure ML</span>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="shell">
+      <div class="contact-card reveal">
+        <p class="eyebrow" style="justify-content:center">07 / Contact</p>
+        <h2>Let's build medical imaging AI worth trusting.</h2>
+        <p class="lede">I'm always glad to hear about collaborations in medical imaging and radiology AI, uncertainty quantification, and open imaging infrastructure.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:benyamingheiji@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6 9-6"/></svg>
+            benyamingheiji@gmail.com
+          </a>
+          <a class="btn" href="https://t.me/BenTalks_channel" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 4.2 18.7 19c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.24.24-.44.44-.9.44l.32-4.6L18.4 6.6c.36-.32-.08-.5-.56-.18L7.5 13.1l-4.4-1.4c-.96-.3-.98-.96.2-1.42l17.2-6.6c.8-.3 1.5.18 1.1 1.5z"/></svg>
+            BenTalks on Telegram
+          </a>
         </div>
       </div>
     </div>
@@ -583,14 +1094,186 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    🎓 Benyamin Gheiji &nbsp;·&nbsp;
-    📍 Mashhad, Iran &nbsp;·&nbsp;
-    📧 <a href="mailto:benyamingheiji@gmail.com">benyamingheiji@gmail.com</a>
-    &nbsp;·&nbsp;
-    📢 <a href="https://t.me/BenTalks_channel" target="_blank" rel="noopener">BenTalks</a>
+  <div class="shell foot">
+    <span>© <span id="yr">2026</span> Benyamin Gheiji · Mashhad, Iran</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="mailto:benyamingheiji@gmail.com">Email</a>
+      <a href="https://scholar.google.com/citations?user=0Fdy24gAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+      <a href="https://github.com/benyamin-gheiji" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/benyamin-gheiji-4a0668260" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://t.me/BenTalks_channel" target="_blank" rel="noopener">Telegram</a>
+    </nav>
   </div>
 </footer>
+
+<button class="icon-btn" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- theme ---------- */
+  var themeBtn = document.getElementById('themeBtn');
+  var stored = null;
+  try { stored = localStorage.getItem('bg-theme'); } catch (e) {}
+  var initial = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyTheme(initial);
+
+  function applyTheme(mode) {
+    root.setAttribute('data-theme', mode);
+    var dark = mode === 'dark';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#06181C' : '#F7FBFB');
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('bg-theme', next); } catch (e) {}
+  });
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  var mqMobile = window.matchMedia('(max-width: 820px)');
+
+  function syncMenu() {
+    if (mqMobile.matches) {
+      navLinks.hidden = menuBtn.getAttribute('aria-expanded') !== 'true';
+    } else {
+      navLinks.hidden = false;
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  menuBtn.addEventListener('click', function () {
+    var open = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!open));
+    menuBtn.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    syncMenu();
+  });
+  navLinks.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A' && mqMobile.matches) {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      syncMenu();
+    }
+  });
+  if (mqMobile.addEventListener) mqMobile.addEventListener('change', syncMenu);
+  syncMenu();
+
+  /* ---------- scroll: progress, header, back-to-top ---------- */
+  var progress = document.getElementById('progress');
+  var header = document.getElementById('siteHeader');
+  var toTop = document.getElementById('toTop');
+  var ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var y = window.scrollY || window.pageYOffset;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+      header.classList.toggle('stuck', y > 8);
+      toTop.classList.toggle('show', y > 700);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var revealables = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(revealables, function (el) { el.classList.add('in'); });
+  } else {
+    var revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    Array.prototype.forEach.call(revealables, function (el) { revealObs.observe(el); });
+  }
+
+  /* ---------- animated stat counters ---------- */
+  var nums = document.querySelectorAll('.num[data-count]');
+  function runCount(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var plain = el.hasAttribute('data-plain');
+    if (reduce) { el.textContent = target; if (!plain) el.innerHTML = target + '<sup>+</sup>'; return; }
+    var start = performance.now();
+    var dur = 1100;
+    (function step(now) {
+      var t = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var val = Math.round(target * eased);
+      el.innerHTML = plain ? String(val) : val + '<sup>+</sup>';
+      if (t < 1) requestAnimationFrame(step);
+    })(start);
+  }
+  if ('IntersectionObserver' in window) {
+    var countObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { runCount(entry.target); countObs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.4 });
+    Array.prototype.forEach.call(nums, function (el) { countObs.observe(el); });
+  } else {
+    Array.prototype.forEach.call(nums, runCount);
+  }
+
+  /* ---------- publication filters ---------- */
+  var chips = document.querySelectorAll('.chip');
+  var groups = document.querySelectorAll('.pub-group');
+  Array.prototype.forEach.call(chips, function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-filter');
+      Array.prototype.forEach.call(chips, function (c) {
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
+      Array.prototype.forEach.call(groups, function (g) {
+        g.hidden = !(f === 'all' || g.getAttribute('data-topic') === f);
+      });
+    });
+  });
+
+  /* ---------- scrollspy ---------- */
+  var sections = document.querySelectorAll('main section[id]');
+  var linkMap = {};
+  Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function (a) {
+    linkMap[a.getAttribute('href').slice(1)] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var link = linkMap[entry.target.id];
+        if (!link) return;
+        if (entry.isIntersecting) {
+          Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function (a) {
+            a.removeAttribute('aria-current');
+          });
+          link.setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Array.prototype.forEach.call(sections, function (s) { spy.observe(s); });
+  }
+
+  /* ---------- footer year ---------- */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
 
 </body>
 </html>
